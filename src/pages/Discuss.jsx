@@ -39,17 +39,17 @@ const DiscussYourBook = () => {
   ];
 
   const authorJourney = [
-    { icon: MessageCircle, title: 'Initial Consultation',  description: 'We start with a friendly conversation about your book, your vision, and your goals as an author.' },
-    { icon: Target,        title: 'Understanding Your Vision', description: 'We dive deep into your manuscript, target audience, and what makes your story unique.' },
-    { icon: FileText,      title: 'Custom Publishing Plan', description: 'Based on your needs, we create a personalised publishing roadmap just for you.' },
-    { icon: Rocket,        title: 'Bring Your Book to Life', description: 'From editing to design to marketing, we handle everything while you stay involved.' },
+    { icon: MessageCircle, title: 'Initial Conversation',  description: 'Tell us about the book, its intended readers, and where you are in the writing process.' },
+    { icon: Target,        title: 'Editorial Review', description: 'We consider the manuscript, subject, and readership before deciding whether it suits our list.' },
+    { icon: FileText,      title: 'Publishing Terms', description: 'For accepted manuscripts, the publishing route, scope, fees, and responsibilities are agreed in writing.' },
+    { icon: Rocket,        title: 'Production & Release', description: 'The agreed editorial, design, production, and distribution work follows the publishing agreement.' },
   ];
 
   const whyUs = [
-    { icon: Heart,      title: 'Personal Attention', description: 'Every author and every book is unique. We treat your work with the care it deserves.' },
-    { icon: Users,      title: 'Experienced Team',   description: 'Our editors, designers, and marketers have decades of combined industry experience.' },
-    { icon: Award,      title: 'Quality First',      description: "We never compromise on quality. Your book will meet professional publishing standards." },
-    { icon: TrendingUp, title: 'Author Success',     description: 'We measure our success by yours. Your satisfaction and book quality are our top priorities.' },
+    { icon: Heart,      title: 'A Considered Review', description: 'Each submission is read for its subject, writing, and intended readership.' },
+    { icon: Users,      title: 'A Defined Partnership',   description: 'Authors and publisher agree on the work, schedule, and terms before production.' },
+    { icon: Award,      title: 'Care at Every Stage',      description: 'Editing, design, printing, and distribution follow the scope agreed for the book.' },
+    { icon: TrendingUp, title: 'An Informed Release',     description: 'Authors receive a clear account of the publication route and how the book will be presented.' },
   ];
 
   const handleChange = (e) => {
@@ -284,15 +284,15 @@ const DiscussYourBook = () => {
 
             <div className="fu d3" style={{ display: 'inline-block', borderLeft: `3px solid ${accent}`, paddingLeft: '1.25rem', maxWidth: '40rem', textAlign: 'left', marginBottom: '2.5rem' }}>
               <p className="flicker" style={{ color: 'var(--muted)', fontSize: '1.05rem', lineHeight: '1.85' }}>
-                Every great book starts with a conversation. Share your vision with us,<br />
-                <span style={{ color: 'var(--ink)' }}>and let's create something extraordinary together.</span>
+                Tell us what you are writing, where the manuscript stands, and who you hope will read it.
+                <span style={{ color: 'var(--ink)' }}> We will explain our review and publishing process.</span>
               </p>
             </div>
 
             <div className="fu d4" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', marginBottom: '2.5rem' }}>
               <Coffee style={{ width: '1.1rem', height: '1.1rem', color: accent }} />
               <span style={{ color: 'var(--muted)', fontSize: '0.9rem', letterSpacing: '0.04em' }}>
-                Grab a coffee and let's chat about your masterpiece
+                A first conversation about your manuscript and its intended readership
               </span>
             </div>
 
@@ -501,7 +501,7 @@ const DiscussYourBook = () => {
             </div>
 
             <p style={{ color: 'var(--muted)', fontSize: '1rem', marginBottom: '2.5rem', lineHeight: '1.75' }}>
-              Fill out the form below and we'll schedule a call to discuss your project.
+              Share the essentials of your book and where it is in its development.
             </p>
 
             {submitted && (

@@ -28,10 +28,10 @@ const Manthan = () => {
   const heroDim    = darkMode ? 'rgba(240,232,220,0.5)' : 'rgba(42,18,8,0.45)';
 
   const writerBenefits = [
-    { icon: Globe,      num:'01', title:'Global Reach',  desc:'Your words will reach thousands of readers across India and beyond.' },
-    { icon: Award,      num:'02', title:'Recognition',   desc:'Build your personal brand and establish yourself as a thought leader.' },
-    { icon: Users,      num:'03', title:'Community',     desc:'Join a vibrant community of writers, educators, and change-makers.' },
-    { icon: TrendingUp, num:'04', title:'Growth',        desc:'Receive feedback and grow your writing skills with expert guidance.' },
+    { icon: Globe,      num:'01', title:'A Wider Readership', desc:'Publish considered essays for readers interested in Indian literature, culture, and ideas.' },
+    { icon: Award,      num:'02', title:'Editorial Attention', desc:'Submissions are reviewed for clarity, originality, and relevance before publication.' },
+    { icon: Users,      num:'03', title:'A Shared Record', desc:'Add your perspective to an ongoing conversation about India and its traditions.' },
+    { icon: TrendingUp, num:'04', title:'A Published Portfolio', desc:'Build a body of published work with a journal devoted to thoughtful writing.' },
   ];
 
   const topics = [
@@ -42,16 +42,16 @@ const Manthan = () => {
   ];
 
   const mission = [
-    { icon: Heart,    title:'Enrich the Nation', desc:'Share knowledge that uplifts and empowers our country.' },
-    { icon: Brain,    title:'Educate the Youth', desc:'Inspire and guide the next generation of leaders.' },
-    { icon: Lightbulb,title:'Spark Innovation',  desc:'Foster critical thinking and creative expression.' },
+    { icon: Heart,    title:'Keep Ideas in Circulation', desc:'Publish writing that invites careful thought about Indian life and culture.' },
+    { icon: Brain,    title:'Make Room for Inquiry', desc:'Welcome essays that examine inherited knowledge with care and context.' },
+    { icon: Lightbulb,title:'Give Thought a Record',  desc:'Preserve considered arguments, stories, and perspectives in print and online.' },
   ];
 
   /* ── Ticker content — two identical halves for seamless loop ── */
   const tickerHalf = [...Array(10)].map((_, i) => (
     <span key={i} className="yatra text-white tracking-widest"
       style={{ fontSize: '0.75rem', paddingRight: '2.5rem', whiteSpace: 'nowrap', flexShrink: 0 }}>
-      ✦ &nbsp; मंथन की कलम &nbsp; ✦ &nbsp; Write for CIP Manthan &nbsp; ✦ &nbsp; Cosmo India Prakashan &nbsp; ✦ &nbsp; Ideas Before They Absolve &nbsp; ✦ &nbsp; भारतीय विचार &nbsp;
+      ✦ &nbsp; मंथन की कलम &nbsp; ✦ &nbsp; Write for CIP Manthan &nbsp; ✦ &nbsp; Cosmo India Prakashan &nbsp; ✦ &nbsp; Ideas in Conversation &nbsp; ✦ &nbsp; भारतीय विचार &nbsp;
     </span>
   ));
 
@@ -325,7 +325,7 @@ const Manthan = () => {
               </span>
               <div>
                 <p className="yatra mb-1" style={{ fontSize:'0.85rem', letterSpacing:'0.12em', color:`${accent}dd` }}>हमारा उद्देश्य</p>
-                <h2 className="h1f font-bold" style={{ color:'#f0e8dc', fontSize:'2rem' }}>Our Mission</h2>
+                <h2 className="h1f font-bold" style={{ color:'#f0e8dc', fontSize:'2rem' }}>Editorial Purpose</h2>
               </div>
             </div>
 
@@ -425,7 +425,7 @@ const Manthan = () => {
             </div>
 
             <p className="mb-10" style={{ color:'var(--bp-muted)', fontSize:'1.02rem' }}>
-              Share your expertise on these subjects — and more. If your words arise from reflection, inquiry, or lived experience, there's a place for them here.
+              Manthan considers writing on these subjects and related fields. Editors assess each submission for relevance, clarity, and fit before publication.
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -545,7 +545,7 @@ const Manthan = () => {
                   <div className="h1f font-black leading-none mb-3 select-none"
                     style={{ fontSize:'4rem', color:`${accent}20`, lineHeight:0.8 }}>"</div>
                   <p style={{ color:'rgba(240,232,220,0.75)', fontSize:'1rem', lineHeight:'1.9' }}>
-                    CIP Manthan welcomes writing that is honest, thoughtful, and rooted in depth. If your words arise from reflection, inquiry, or lived experience — and seek to awaken minds rather than chase noise — you already belong here.
+                    Manthan considers writing rooted in careful observation, research, lived experience, and Indian cultural thought. Selected contributions are edited for clarity before publication in the journal.
                   </p>
                   <div className="ink-bar mt-6 mb-6" />
                   <p className="yatra" style={{ color:`${accent}cc`, fontSize:'0.85rem', letterSpacing:'0.08em' }}>

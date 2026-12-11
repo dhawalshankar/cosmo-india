@@ -62,10 +62,10 @@ const authorBenefits = [
 
 const publishingStages = [
   { icon: Edit3,    step: '01', title: 'Editing',            desc: 'Manuscript editing and meticulous proofreading' },
-  { icon: Palette,  step: '02', title: 'Cover Design',       desc: 'Minimal, sophisticated, and professional cover design' },
+  { icon: Palette,  step: '02', title: 'Cover Design',       desc: 'Cover design shaped around the book’s subject, audience, and agreed specifications' },
   { icon: FileText, step: '03', title: 'Interior Layout',    desc: 'Professional typesetting and formatting' },
   { icon: Award,    step: '04', title: 'ISBN Registration',  desc: 'Official book identification and barcode generation' },
-  { icon: Printer,  step: '05', title: 'Printing',           desc: 'Professional production to the highest standard' },
+  { icon: Printer,  step: '05', title: 'Printing',           desc: 'Print production according to the agreed specifications' },
   { icon: Globe,    step: '06', title: 'Distribution Setup', desc: 'Retail, institutional, and online channel availability' },
   { icon: BookOpen, step: '07', title: 'Ebook Conversion',   desc: 'Digital publishing across major ebook platforms' },
 ];
@@ -345,7 +345,7 @@ const PublishingServices = () => {
 
               <div className="fu d2">
                 <p style={{ color: mutedText, fontSize: '0.98rem', lineHeight: '1.9', marginBottom: '1.8rem' }}>
-                  Publishing a book is not merely printing pages. It is the process of taking an idea from a manuscript to the hands of readers. At Cosmo India Prakashan, we follow a partnership-based publishing model, where the author and publisher work together to bring meaningful books to the market.
+                  Our model is an author–publisher partnership with three routes after manuscript review: selected no-fee publishing, Starter, or Professional. The author and publisher agree on scope and terms before an accepted manuscript enters production, and every book is prepared for its intended readers.
                 </p>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px',
@@ -383,7 +383,7 @@ const PublishingServices = () => {
             </p>
             <p style={{ color: 'rgba(240,232,220,0.6)', fontSize: '0.92rem', lineHeight: '1.8', marginBottom: '2.5rem', maxWidth: '680px',
               paddingLeft: '1rem', borderLeft: '2px solid rgba(192,57,43,0.4)' }}>
-              If your book and you as an author carry enough value and audience, we charge nothing. Just submit your manuscript and let the magic happen. This is entirely at our discretion and reserved for books with clear value for readers.
+              A no-fee publishing arrangement may be offered for selected manuscripts with clear reader value and audience potential. Each submission is assessed individually; eligibility and terms are confirmed by the publisher before production.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '1.2rem' }}>
               {evaluationFactors.map((f, i) => (
@@ -426,9 +426,9 @@ const PublishingServices = () => {
                     Free Publishing Model — <span style={{ color: ACCENT }}>₹0</span>
                   </h3>
                   <p style={{ color: mutedText, fontSize: '0.95rem', lineHeight: '1.85', margin: 0 }}>
-                    If your book and you as an author carry enough value and audience, we charge nothing. Just submit your
-                    manuscript and let the magic happen. You might qualify for the best. Free titles are published on the same
-                    royalty terms, and the decision rests entirely with the publisher.
+                    Selected manuscripts with clear reader value and audience potential may be considered for a
+                    no-fee arrangement. Submissions are assessed individually, and the publisher confirms eligibility and
+                    terms before production. Free-model titles follow the royalty terms set out in the publishing agreement.
                   </p>
                 </div>
               </div>
@@ -467,7 +467,7 @@ const PublishingServices = () => {
           <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
             <SectionHeader num="03" hindi="प्रकाशन प्रक्रिया" english="How Publishing Works" dark ink={ink} ruleLine={ruleLine} />
             <p style={{ color: 'rgba(240,232,220,0.75)', fontSize: '1.02rem', lineHeight: '1.9', marginBottom: '2.5rem', maxWidth: '680px' }}>
-              Publishing is a collaborative effort. You apply for free, we review, and you pay only if your book is accepted.
+              Submission and review are free. If a manuscript is accepted, the author and publisher agree on the publishing route and terms before any applicable package fee is due.
             </p>
 
             <div style={{ border: '1px solid rgba(192,57,43,0.25)', overflow: 'hidden' }}>
@@ -533,7 +533,7 @@ const PublishingServices = () => {
           <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
             <SectionHeader num="05" hindi="प्रकाशन सेवाएं" english="Publishing Services" dark ink={ink} ruleLine={ruleLine} />
             <p style={{ color: 'rgba(240,232,220,0.75)', fontSize: '1.02rem', lineHeight: '1.9', marginBottom: '2.5rem', maxWidth: '680px' }}>
-              The publisher manages the entire professional publishing process, from manuscript to market. Every stage is handled with care and expertise.
+              The selected package sets out the publishing work—from editorial review and design to production and distribution.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: '1.2rem' }}>
               {publishingStages.map((s, i) => (
@@ -597,7 +597,7 @@ const PublishingServices = () => {
           <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
             <SectionHeader num="07" hindi="वितरण नेटवर्क" english="Wide Distribution Network" dark ink={ink} ruleLine={ruleLine} />
             <p style={{ color: 'rgba(240,232,220,0.75)', fontSize: '1.02rem', lineHeight: '1.9', marginBottom: '2.5rem', maxWidth: '680px' }}>
-              After publication, the book is made available through multiple distribution channels, ensuring that it reaches both physical and digital readers.
+              Availability is arranged through the physical and digital channels listed for each title.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '1.2rem' }}>
               {distributionChannels.map((ch, i) => (

@@ -40,9 +40,9 @@ const Authors = () => {
       name: 'Shri Kewal Anand Joshi',
       yearsActive: '1980–2015',
       image: 'keval.jpg',
-      bio: 'Renowned author and scholar who contributed extensively to Vedic literature and spiritual studies of Astrology.',
+      bio: 'Author and scholar whose published work engaged with Vedic literature, astrology, and Indian knowledge traditions.',
       notableWorks: [{ title: 'सौरमंडल और आप', year: '' }],
-      legacy: 'Pioneer in bringing Eastern philosophy to Western readers',
+      legacy: 'Remembered for contributions to Vedic literature and astrology',
       status: 'departed',
     },
     {
@@ -50,9 +50,9 @@ const Authors = () => {
       name: 'Shri Shyamlal Saketi',
       yearsActive: '',
       image: 'saketi.jpeg',
-      bio: 'Legendary astrologer and author whose works shaped modern Vedic astrology.',
+      bio: 'Astrologer and author whose published work included writing on Indian astrology.',
       notableWorks: [{ title: 'अपराध ज्योतिष', year: '' }],
-      legacy: 'Father of modern Indian astrology',
+      legacy: 'Remembered for contributions to Indian astrological writing',
       status: 'departed',
     },
   ];
@@ -398,7 +398,7 @@ const Authors = () => {
               <Heart style={{ width:'2rem', height:'2rem', color:accent, margin:'0 auto 1rem' }} />
               <h3 className="h1f font-bold mb-3" style={{ color:'var(--ink)', fontSize:'1.3rem' }}>Their Words Live On</h3>
               <p style={{ color:'var(--muted)', fontSize:'0.98rem', lineHeight:'1.85', maxWidth:'38rem', margin:'0 auto' }}>
-                Though they may have departed or retired from active writing, their contributions continue to inspire and enlighten readers. Their legacy remains eternal in the pages they gifted to humanity.
+                These writers formed part of the Cosmo India Prakashan catalogue. Their books and contributions remain part of the publishing house’s literary record.
               </p>
             </div>
           </div>

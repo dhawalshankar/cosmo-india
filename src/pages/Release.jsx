@@ -36,7 +36,7 @@ const Release = () => {
       'Explains how space, direction, and energy influence daily life',
       'Bridges ancient principles with contemporary homes and lifestyles',
     ],
-    authorBio: `Dhawal Shukla is an author, engineer, and seeker of ancient wisdom. With a deep passion for Sanatan philosophy and its practical application in modern life, he brings a fresh voice that bridges traditional Eastern understanding with today's lived experience.\n\nIn Sacred Dwelling, Dhawal explores how our living spaces — their orientation, harmony, and subtle energies — influence our peace, prosperity, and well-being. Drawing on classical Vāstu and astrological insights, he presents age-tested principles in clear, accessible language, making timeless knowledge relevant for contemporary readers.`,
+    authorBio: `Dhawal Shukla is an author and electronics engineer whose writing draws on Indian philosophical traditions and contemporary life.\n\nIn Sacred Dwelling, he examines how living spaces, their orientation, and their arrangement shape daily experience. Drawing on Vāstu and astrological thought, he presents these ideas for readers considering their application in modern homes.`,
     downloadLink: 'https://www.amazon.in/dp/B0GH18HND3/ref=sr_1_2?crid=296GKENKNAHMW&dib=eyJ2IjoiMSJ9.z52D0UYCAq9XRRrvzjAV80eS4ZKedTCORKFRyihAbdsfUzuBZzWN4XcHDLL816AxxRntOdwvTdfssOCPDxuQopnn0MgNMqLAk8q2FhfYQsx2HZh-jSYH3HhR4yqzDj65gOEjVGnJ1BttaDL4X8QmFSa5smPUO5Rcs2CXRzxM5ZRpUalFJ3x8l6WgdRQztTsr5JHXFnKQIuGDUy_QAilFpizG4MKh844bgqOm7hwDf7w.baP4_c-y8ShYCsRmFkEi0E93mwNdUT1oZC_VfBf9gkM&dib_tag=se&keywords=sacred+dwelling&qid=1768556616&sprefix=sacred+dwelli%2Caps%2C606&sr=8-2',
   };
 
@@ -475,7 +475,7 @@ const Release = () => {
               <em style={{ color:accent }}>Intention.</em>
             </h2>
             <p style={{ color:'rgba(240,232,220,0.7)', fontSize:'1rem', lineHeight:'1.85', marginBottom:'2.5rem', maxWidth:'400px', margin:'0 auto 2.5rem' }}>
-              Begin your journey into the Eastern understanding of sacred spaces — where your home becomes a living partner in your well-being.
+              Read Sacred Dwelling for an Eastern account of how the arrangement of a home can shape everyday life.
             </p>
             <button onClick={handleEbook} className="pulse-btn"
               style={{

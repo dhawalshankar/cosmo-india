@@ -171,10 +171,10 @@ const BlogPage = () => {
             </p>
             <h1 className="fu d1 h1f font-black"
               style={{ fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', lineHeight: 1.05, color: heroInk }}>
-              Cosmo India <em style={{ color: accent, fontStyle: 'italic' }}>Blogs</em>
+              <em style={{ color: accent, fontStyle: 'italic' }}>Manthan</em>
             </h1>
             <p className="fu d2 caveat mt-5" style={{ color: heroMuted, fontSize: '1.4rem' }}>
-              what should you read today?
+              A journal of ideas, memory, and Indian letters.
             </p>
 
             {/* Mobile scraps — a simple row beneath the question */}

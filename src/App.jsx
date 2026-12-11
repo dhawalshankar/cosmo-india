@@ -28,6 +28,7 @@ import Release from './pages/Release';
 import CareersPage from './pages/Careers';
 import Manthan from './pages/Manthan';
 import Authors from './pages/Authors';
+import About from './pages/About';
 function App() {
   const { darkMode } = useContext(DarkModeContext);
   useEffect(() => {
@@ -53,6 +54,7 @@ function App() {
       <Routes>
         <Route path="/" element={<CosmoPublicationSite />} />
         <Route path="/authors" element={<Authors />} />
+        <Route path="/about" element={<About />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/legacy" element={<LegacyAuthors />} />
         <Route path="/publish" element={<PublishingServices />} />
