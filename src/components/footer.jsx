@@ -93,23 +93,18 @@ const Footer = () => {
     {
       name: 'Substack',
       link: 'https://cosmoindiaprakashan.substack.com/',
-      icon: <path d="M3 4h18v2H3zm0 4h18v2H3zm0 4h18v2H3zm0 3h12v2H3zm0 3h12v2H3z" />,
+      iconUrl: 'https://img.icons8.com/?size=100&id=9pK5pWhiRxhY&format=png&color=000000',
     },
     {
       name: 'Threads',
       link: 'https://www.threads.com/@cosmoindiaprakashan',
-      icon: <text x="12" y="17" textAnchor="middle" fontSize="16" fontWeight="700">@</text>,
+      iconUrl: 'https://img.icons8.com/?size=100&id=ikThuZ5WmSYz&format=png&color=000000',
     },
     {
       name: 'Medium',
       link: 'https://medium.com/@cosmoindiaprakashan',
-      icon: <path d="M4.2 6.1c.1-1 .4-1.3 1.1-1.8L9.1 2v.4L6.8 4.2c-.3.2-.4.5-.4.9v12.7c0 .4.1.7.4.9l2.3 1.8v.4l-3.8-2.3c-.7-.5-1-.8-1.1-1.8V6.1zm5.4 12.3L15.4 3h.7l-5.8 15.4c-.2.5-.4.7-.7.7s-.5-.2-.7-.7L3 3h4.2l3.2 8.6-.8 2.2zm7.3 1.9c-.5.3-.9.4-1.4.4v-.4l2.3-1.8c.3-.2.4-.5.4-.9V4.2c0-.4-.1-.7-.4-.9l-2.3-1.8V1h4.3v.4l-2.3 1.8c-.3.2-.4.5-.4.9v13.6c0 .4.1.7.4.9l2.3 1.8v.4h-4.3v-.5c.5 0 .9-.1 1.4-.4z" />,
-    },
-    {
-      name: 'Website',
-      link: 'https://cosmoindiaprakashan.in/',
-      icon: <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.92 9h-3.05a15.7 15.7 0 0 0-1.3-5.2A8.03 8.03 0 0 1 18.92 11zM12 4c.83 1.2 1.46 3.9 1.7 7h-3.4c.24-3.1.87-5.8 1.7-7zM4.08 13h3.05c.16 1.9.6 3.7 1.3 5.2A8.03 8.03 0 0 1 4.08 13zm3.05-2H4.08a8.03 8.03 0 0 1 4.35-5.2A15.7 15.7 0 0 0 7.13 11zm2.97 2h3.8c-.24 3.1-.87 5.8-1.9 7-.83-1.2-1.66-3.9-1.9-7zm5.77 0h3.05a8.03 8.03 0 0 1-4.35 5.2c.7-1.5 1.14-3.3 1.3-5.2z" />,
-    },
+      iconUrl: 'https://img.icons8.com/?size=100&id=sIQ7pEkjnEJW&format=png&color=000000',
+    }
   ];
 
   /* One "track" of ticker text — repeated inside both halves */
@@ -294,10 +289,12 @@ const Footer = () => {
               </p>
 
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                {socials.map(({ name, link, icon }) => (
+                {socials.map(({ name, link, icon, iconUrl }) => (
                   <a key={name} href={link} target="_blank" rel="noopener noreferrer"
                     className="ft-social" aria-label={name}>
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">{icon}</svg>
+                    {iconUrl
+                      ? <img src={iconUrl} alt="" style={{ width: '18px', height: '18px', objectFit: 'contain', filter: darkMode ? 'invert(1)' : 'none' }} />
+                      : <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">{icon}</svg>}
                   </a>
                 ))}
               </div>
