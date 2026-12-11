@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import {
-  PenTool, Users, TrendingUp, ArrowRight,
+  PenTool, BookOpen, Users, TrendingUp, ArrowRight,
   Mail, Phone, Award, Globe, Lightbulb, Heart, Brain, MapPin
 } from 'lucide-react';
 import { DarkModeContext } from '../context/DarkModeContext';
@@ -8,7 +8,7 @@ import { DarkModeContext } from '../context/DarkModeContext';
 const Manthan = () => {
   const { darkMode } = useContext(DarkModeContext);
 
-  /* ── Colour tokens ── */
+  /* ── Colour tokens (mirror blog page) ── */
   const accent  = '#c0392b';
   const saffron = '#d4450c';
   const ink       = darkMode ? '#f0e8dc'                : '#1a1209';
@@ -16,24 +16,16 @@ const Manthan = () => {
   const ruleLine  = darkMode ? 'rgba(192,57,43,0.28)'   : 'rgba(160,40,20,0.18)';
   const mutedText = darkMode ? 'rgba(240,232,220,0.82)' : 'rgba(26,18,9,0.72)';
 
-  /* Hero is always the warm orange; the card is always a dark contrasting panel */
+  // Hero-only tokens — the hero still follows the toggle, it just doesn't
+  // fall back to a pale cream in light mode: it goes saturated terracotta/rust
+  // instead, so light mode reads as its own deliberate mood, not "undecorated".
   const heroBg = darkMode
-    ? 'linear-gradient(180deg, #cf6f33 0%, #dc8645 35%, #c9622b 70%, #a94a22 100%)'
-    : 'linear-gradient(180deg, #e0813f 0%, #ee9d52 35%, #d9733a 70%, #c0592c 100%)';
-
-  const cardBg     = 'linear-gradient(145deg, rgba(48,16,8,0.94), rgba(30,9,4,0.96))';
-  const cardBorder = 'rgba(253,232,200,0.35)';
-  const cardTitle  = '#fdf0dc';
-  const cardDeva   = '#f2b494';
-  const cardTag    = 'rgba(253,240,220,0.92)';
-  const noteBg     = 'linear-gradient(145deg, #fdf6ee, #f1e4c8)';
-
-  const notes = [
-    { en: 'My Story?',     hi: 'मेरी कहानी',   pos: { top: '9%',  left: '5%'  }, rot: -6 },
-    { en: 'Your Story?',   hi: 'तुम्हारी कहानी', pos: { top: '6%',  right: '5%' }, rot: 4 },
-    { en: 'Poetry?',       hi: 'कविता',        pos: { bottom: '10%', left: '7%' }, rot: -4 },
-    { en: 'Spirituality!!', hi: 'आध्यात्म',    pos: { bottom: '9%', right: '5%' }, rot: -5 },
-  ];
+            ? 'radial-gradient(ellipse 90% 70% at 48% 38%, #2a0c07 0%, #141210 55%, #0e0c0a 100%)'
+            : 'radial-gradient(ellipse 110% 85% at 46% 35%, #fdd8a8 0%, #f9c88a 18%, #fde8c8 45%, #fdf6ee 100%)';
+  const heroInk    = darkMode ? '#f0e8dc' : '#2a1208';
+  const heroMuted  = darkMode ? 'rgba(240,232,220,0.72)' : 'rgba(42,18,8,0.68)';
+  const heroEyebrow = darkMode ? '#f0c8a0' : '#5c1c08';
+  const heroDim    = darkMode ? 'rgba(240,232,220,0.5)' : 'rgba(42,18,8,0.45)';
 
   const writerBenefits = [
     { icon: Globe,      num:'01', title:'A Wider Readership', desc:'Publish considered essays for readers interested in Indian literature, culture, and ideas.' },
@@ -66,7 +58,7 @@ const Manthan = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Yatra+One&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Tiro+Devanagari+Hindi:ital@0;1&family=Caveat:wght@500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Yatra+One&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
 
         :root {
           --bp-ink:     ${ink};
@@ -87,7 +79,6 @@ const Manthan = () => {
         .bp .yatra { font-family: 'Yatra One', serif; }
         .bp .h1f   { font-family: 'Playfair Display', Georgia, serif; }
         .bp .hindi { font-family: 'Tiro Devanagari Hindi', 'Mangal', serif; line-height: 2.0; }
-        .bp .hand  { font-family: 'Caveat', cursive; }
 
         .bp .rule-b { border-bottom: 1px solid var(--bp-rule); }
         .bp .ink-bar {
@@ -110,25 +101,26 @@ const Manthan = () => {
           pointer-events: none; mix-blend-mode: multiply;
         }
 
-        /* Fade up (hero entrance) */
+        /* Ink lines */
+        @keyframes bp-inkRise {
+          0%   { transform:translateY(110%); opacity:0; }
+          15%  { opacity:.7; }
+          85%  { opacity:.7; }
+          100% { transform:translateY(-110%); opacity:0; }
+        }
+        .bp .ink-line { animation: bp-inkRise linear infinite; }
+
+        /* Fade up */
         @keyframes bp-fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
         .bp .fu  { animation: bp-fadeUp .85s cubic-bezier(.22,1,.36,1) both; }
-        .bp .d1  { animation-delay:.15s; }
-        .bp .d2  { animation-delay:.3s; }
+        .bp .d1  { animation-delay:.12s; }
+        .bp .d2  { animation-delay:.26s; }
+        .bp .d3  { animation-delay:.40s; }
+        .bp .d4  { animation-delay:.55s; }
 
-        /* Sticky notes */
-        .bp .note {
-          position: absolute;
-          padding: 16px 20px 12px;
-          box-shadow: 0 14px 28px rgba(60,15,5,0.35);
-          transition: transform .3s cubic-bezier(.22,1,.36,1);
-        }
-        .bp .note:hover { transform: rotate(0deg) translateY(-4px) !important; }
-        .bp .tape {
-          position: absolute; top: -10px; left: 50%;
-          width: 44px; height: 18px; margin-left: -22px;
-          background: rgba(192,57,43,0.55);
-        }
+        /* Flicker */
+        @keyframes bp-flicker { 0%,100%{opacity:1} 47%{opacity:.9} 50%{opacity:.55} 53%{opacity:.95} }
+        .bp .flicker { animation: bp-flicker 7s ease-in-out infinite; }
 
         /* Seamless ticker */
         @keyframes bp-ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
@@ -154,7 +146,17 @@ const Manthan = () => {
         @keyframes bp-pulse { 0%{box-shadow:0 0 0 0 rgba(192,57,43,.45)} 70%{box-shadow:0 0 0 14px rgba(192,57,43,0)} 100%{box-shadow:0 0 0 0 rgba(192,57,43,0)} }
         .bp .pulse-btn:hover { animation: bp-pulse 1s ease-out; }
 
+        /* Val card hover */
         .bp .val-card { transition: transform .28s, box-shadow .28s, border-color .28s; }
+
+        /* Deva stripe */
+        .bp .deva-stripe {
+          writing-mode: vertical-rl;
+          font-family: 'Yatra One', serif;
+          font-size: 0.82rem; letter-spacing: 0.12em;
+          color: ${darkMode ? 'rgba(240,200,160,0.7)' : 'rgba(58,20,8,0.55)'};
+          user-select: none;
+        }
 
         /* Topic pill hover */
         .bp .topic-pill {
@@ -168,60 +170,127 @@ const Manthan = () => {
           transform: translateY(-2px);
         }
 
-        @media (prefers-reduced-motion: reduce) {
-          .bp .fu, .bp .ticker-track, .bp .pulse-btn:hover { animation: none; }
+        /* ci-input (contact form fields) */
+        .bp .ci-input {
+          width: 100%;
+          padding: 12px 16px;
+          border: 1px solid var(--bp-rule);
+          border-radius: 3px;
+          background: ${darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.75)'};
+          color: var(--bp-ink);
+          font-family: 'DM Sans', sans-serif;
+          font-size: 1rem;
+          outline: none;
+          transition: border-color .22s, box-shadow .22s;
         }
+        .bp .ci-input::placeholder { color: var(--bp-muted); }
+        .bp .ci-input:focus { border-color: var(--bp-accent); box-shadow: 0 0 0 3px rgba(192,57,43,.12); }
       `}</style>
 
       <div className="bp min-h-screen">
 
         {/* ═══════════ HERO ═══════════ */}
-        <section className="relative flex items-center justify-center noise overflow-hidden"
-          style={{ minHeight: '92vh', background: heroBg }}>
+        {/* Always the same rich dark-ink treatment as the rest of the page —
+            it shouldn't flip to a pale cream just because the site is in light mode. */}
+        <section className="relative flex items-center noise overflow-hidden"
+          style={{
+            minHeight: '92vh',
+            background: heroBg,
+          }}>
 
-          {/* Sticky notes (corners) */}
-          {notes.map((n, i) => (
-            <div key={i} className="note hidden md:block"
-              style={{ ...n.pos, background: noteBg, transform: `rotate(${n.rot}deg)` }}>
-              <span className="tape" />
-              <p className="h1f font-bold" style={{ color:'#2a1208', fontSize:'1.05rem' }}>{n.en}</p>
-              <p className="hindi" style={{ color:accent, fontSize:'0.8rem', lineHeight:1.5 }}>{n.hi}</p>
-            </div>
-          ))}
+          {/* Ink lines */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            {[
+              { left:'10%', h:'38vh', delay:'0s',  dur:'15s' },
+              { left:'28%', h:'28vh', delay:'4s',  dur:'19s' },
+              { left:'54%', h:'46vh', delay:'8s',  dur:'13s' },
+              { left:'73%', h:'33vh', delay:'2s',  dur:'17s' },
+              { left:'89%', h:'40vh', delay:'6s',  dur:'21s' },
+            ].map((l,i) => (
+              <div key={i} className="absolute bottom-0 ink-line"
+                style={{ left:l.left, width:'1px', height:l.h,
+                  background:`linear-gradient(to top,transparent,${accent}75,transparent)`,
+                  animationDuration:l.dur, animationDelay:l.delay }} />
+            ))}
+          </div>
 
-          {/* Centre card */}
-          <div className="relative z-10 w-full px-6 py-24">
-            <div className="fu text-center mx-auto px-8 py-10 md:px-16 md:py-12"
-              style={{
-                background: cardBg,
-                border: `1px solid ${cardBorder}`,
-                borderRadius: '4px',
-                boxShadow: '0 24px 60px rgba(30,6,2,0.55)',
-                backdropFilter: 'blur(6px)',
-                maxWidth: '640px',
-              }}>
-              <p className="yatra" style={{ color: cardDeva, fontSize:'1.05rem', letterSpacing:'0.1em' }}>मंथन की कलम</p>
+          {/* Devanagari stripe */}
+          <div className="absolute left-5 top-1/2 -translate-y-1/2 hidden xl:flex flex-col items-center gap-3">
+            <div className="w-px h-14" style={{ background:'var(--bp-rule)' }} />
+            <span className="deva-stripe">मंथन की कलम</span>
+            <div className="w-px h-14" style={{ background:'var(--bp-rule)' }} />
+          </div>
 
-              <h1 className="h1f font-black italic leading-none my-4"
-                style={{ fontSize:'clamp(3.4rem, 8vw, 5.6rem)', color: cardTitle }}>
-                Manthan
+          {/* Two-column layout */}
+          <div className="relative z-10 w-full max-w-6xl mx-auto px-8 lg:px-16
+            flex flex-col lg:flex-row items-center gap-12 lg:gap-16 h-full pt-24 pb-10">
+
+            {/* LEFT */}
+            <div className="flex-1">
+              {/* Eyebrow */}
+              <div className="fu flex items-center gap-4 mb-6">
+                <div style={{ width:'2.2rem', height:'2px', background:accent, flexShrink:0 }} />
+                <span className="yatra font-medium"
+                  style={{ color: heroEyebrow, fontSize:'1.05rem', letterSpacing:'0.06em',
+                    textShadow: darkMode ? '0 0 18px rgba(240,160,80,0.35)' : 'none' }}>
+                  CIP मंथन
+                </span>
+                <span style={{ color: heroDim,
+                  fontSize:'0.7rem', letterSpacing:'0.22em', fontFamily:'DM Sans, sans-serif' }}>
+                  — WRITE FOR US
+                </span>
+              </div>
+
+              {/* Headline */}
+              <h1 className="h1f fu d1 font-black leading-[1.06] mb-8"
+                style={{ fontSize:'clamp(2.6rem, 5.5vw, 4.8rem)', color: heroInk }}>
+                Write for<br />
+                <em style={{ color:accent }}>CIP</em><br />
+                Manthan.
               </h1>
 
-              <p className="hand" style={{ color: cardTag, fontSize:'1.55rem', lineHeight:1.3 }}>
-                A journal of ideas, memory, and Indian letters.
+              {/* Pull quote */}
+              <div className="fu d2 pl-5 max-w-lg" style={{ borderLeft:`3px solid ${accent}` }}>
+                <p className="flicker hindi italic" style={{ color: heroMuted, fontSize:'0.98rem' }}>
+                  "मंथन — गहन विचार करके सार से सत्य को निकालने की प्रक्रिया"
+                </p>
+                <p className="mt-2 tracking-widest uppercase" style={{ color:accent, fontSize:'0.72rem' }}>
+                  — Cosmo India Prakashan
+                </p>
+              </div>
+            </div>
+
+            {/* RIGHT */}
+            <div className="flex-1 flex flex-col justify-center gap-7">
+
+              {/* Description */}
+              <p className="fu d1 leading-relaxed" style={{ color: heroMuted, fontSize:'1.02rem' }}>
+                CIP Manthan is a blog initiative of Cosmo India Prakashan, created to churn ideas before they become absolute. It aims to awaken the intellect of India's youth through literature and knowledge.
               </p>
 
-              <div className="ink-bar my-7 mx-auto" style={{ maxWidth:'14rem' }} />
+              {/* CTA */}
+              <div className="fu d2 flex flex-wrap gap-4">
+                <button
+                  onClick={() => document.getElementById('contact-info')?.scrollIntoView({ behavior:'smooth' })}
+                  className="pulse-btn group flex items-center gap-2.5 px-7 py-3.5 font-semibold text-white transition-all duration-300 hover:gap-4"
+                  style={{ background:`linear-gradient(135deg,${accent},${saffron})`, letterSpacing:'0.04em', fontSize:'0.92rem' }}>
+                  <PenTool className="w-4 h-4" />
+                  <span className="h1f">Get Started</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
 
-              <button
-                onClick={() => document.getElementById('contact-info')?.scrollIntoView({ behavior:'smooth' })}
-                className="pulse-btn group inline-flex items-center gap-2.5 px-7 py-3.5 font-semibold text-white transition-all duration-300 hover:gap-4"
-                style={{ background:`linear-gradient(135deg,${accent},${saffron})`, letterSpacing:'0.04em', fontSize:'0.92rem' }}>
-                <PenTool className="w-4 h-4" />
-                <span className="h1f">Write for Us</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              {/* Trust line */}
+              <p className="fu d3" style={{ color: heroMuted, fontSize:'0.78rem', letterSpacing:'0.04em' }}>
+                Literature &nbsp;•&nbsp; Culture &nbsp;•&nbsp; Philosophy &nbsp;•&nbsp; Youth &nbsp;•&nbsp; Knowledge
+              </p>
             </div>
+          </div>
+
+          {/* Scroll indicator */}
+          <div className="absolute bottom-5 right-10 hidden md:flex flex-col items-center gap-1.5">
+            <span style={{ fontSize:'0.58rem', letterSpacing:'0.22em', textTransform:'uppercase', color: heroMuted }}>Scroll</span>
+            <div style={{ width:'1px', height:'1.8rem', background:`linear-gradient(to bottom,${accent},transparent)` }} />
           </div>
         </section>
 
@@ -463,12 +532,13 @@ const Manthan = () => {
                   background:'linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01))',
                   border:'1px solid rgba(192,57,43,0.22)',
                 }}>
+                {/* Corner brackets */}
                 <div className="absolute top-0 left-0 w-7 h-7" style={{ borderTop:`2px solid ${accent}`, borderLeft:`2px solid ${accent}` }} />
                 <div className="absolute bottom-0 right-0 w-7 h-7" style={{ borderBottom:`2px solid ${accent}`, borderRight:`2px solid ${accent}` }} />
 
                 <p className="yatra mb-6 flex items-center gap-3" style={{ color:accent, fontSize:'0.92rem' }}>
                   <span style={{ display:'inline-block', width:'1.5rem', height:'2px', background:accent }} />
-                  लेखकों के लिए एक सन्देश
+                  लेखकों के लिए एक सन्देश 
                 </p>
 
                 <div className="mb-8">
