@@ -26,7 +26,7 @@ const BlogPage = () => {
     ? 'radial-gradient(ellipse 120% 90% at 50% 28%, #2a1008 0%, #1a0d06 48%, #100804 100%)'
     : 'radial-gradient(ellipse 120% 90% at 50% 28%, #f2a65a 0%, #dd7a3a 48%, #b8502a 100%)';
   const heroInk = darkMode ? '#f2e9dc' : '#2a1208';
-  const heroMuted = darkMode ? 'rgba(242,233,220,0.68)' : 'rgba(42,18,8,0.62)';
+  const heroMuted = darkMode ? 'rgba(242,233,220,0.68)' : '#fff4e6';
   const heroDotColor = darkMode ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
 
   // "tag" is matched (case-insensitively) against each post's Tags: list in
@@ -173,7 +173,7 @@ const BlogPage = () => {
               style={{ fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', lineHeight: 1.05, color: heroInk }}>
               <em style={{ color: accent, fontStyle: 'italic' }}>Manthan</em>
             </h1>
-            <p className="fu d2 caveat mt-5" style={{ color: heroMuted, fontSize: '1.4rem' }}>
+            <p className="fu d2 caveat mt-5" style={{ color: heroMuted, fontSize: '1.4rem', textShadow: darkMode ? 'none' : '0 1px 4px rgba(42,18,8,0.4)' }}>
               A journal of ideas, memory, and Indian letters.
             </p>
 
