@@ -51,7 +51,7 @@ const CosmoPublicationSite = () => {
   const tickerContent = [...Array(10)].map((_, i) => (
     <span key={i} className="yatra text-white tracking-widest"
       style={{ fontSize: '0.75rem', paddingRight: '2.5rem', whiteSpace: 'nowrap', flexShrink: 0 }}>
-      ✦ &nbsp; कलम की आग &nbsp; ✦ &nbsp; Fearless Stories of Bharat &nbsp; ✦ &nbsp; Cosmo India Prakashan &nbsp; ✦ &nbsp; भारतीय विचार &nbsp; ✦ &nbsp; Since 1980s
+      ✦ &nbsp; कलम की आग &nbsp; ✦ &nbsp; Fearless Stories of Bharat &nbsp; ✦ &nbsp; Cosmo India Prakashan &nbsp; ✦ &nbsp; भारतीय विचार &nbsp; ✦ &nbsp; Since 1982
     </span>
   ));
 
@@ -244,7 +244,7 @@ const CosmoPublicationSite = () => {
             fontFamily: "DM Sans, sans-serif",
           }}
         >
-          — SINCE 1980S
+          — ESTABLISHED 1982
         </span>
       </div>
 
@@ -291,7 +291,7 @@ const CosmoPublicationSite = () => {
       >
         {[
           { num: "40+", label: "Years of Legacy" },
-          { num: "1980s", label: "Founded in" },
+          { num: "1982", label: "Established" },
         ].map((s, i) => (
           <div
             key={i}
@@ -331,8 +331,8 @@ const CosmoPublicationSite = () => {
         className="fu d2 leading-relaxed"
         style={{ color: "var(--muted)", fontSize: "1.02rem" }}
       >
-        India's premier publishing house — preserving Bharatiya thought,
-        astrology, culture, and the written fire that outlasts every silence.
+        An independent Indian publishing house, established in 1982 to publish
+        astrology, culture, and writing rooted in Bharatiya thought.
       </p>
 
       <div className="fu d3 flex flex-wrap gap-4">
@@ -345,7 +345,7 @@ const CosmoPublicationSite = () => {
             fontSize: "0.92rem",
           }}
         >
-          <span className="h1">Let's Discuss your Book</span>
+          <span className="h1">Let's Discuss Your Book</span>
           <ArrowRight className="w-4 h-4" />
         </button>
 
@@ -460,16 +460,16 @@ const CosmoPublicationSite = () => {
               </span>
               <div>
                 <p className="yatra mb-1" style={{ fontSize:'0.85rem', letterSpacing:'0.12em', color:`${accent}dd` }}>हमारी प्रतिबद्धता</p>
-                <h2 className="h1 font-bold" style={{ color:'#f0e8dc', fontSize:'2rem' }}>Why Choose Us</h2>
+                <h2 className="h1 font-bold" style={{ color:'#f0e8dc', fontSize:'2rem' }}>The CIP Standard</h2>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {[
-                { icon:BookOpen,   num:'01', title:'Quality Content',  desc:'Carefully curated and expertly edited publications that honour the depth of Indian thought.' },
-                { icon:Users,      num:'02', title:'Author Support',   desc:'Dedicated guidance from manuscript to market — we walk beside every writer, every step.' },
-                { icon:Award,      num:'03', title:'Recognition',      desc:'Highly recognised publications and authors celebrated across India and beyond.' },
-                { icon:TrendingUp, num:'04', title:'Wide Reach',       desc:'Pan-India distribution ensuring your words find the readers they deserve.' },
+                { icon:BookOpen,   num:'01', title:'Editorial Consideration', desc:'Submissions are assessed for clarity, originality, subject relevance, and reader value.' },
+                { icon:Users,      num:'02', title:'Author Partnership',      desc:'Authors and publisher agree on scope and terms before an accepted book enters production.' },
+                { icon:Award,      num:'03', title:'Publishing with Care',    desc:'Editing, design, production, and distribution are set out in a considered publishing process.' },
+                { icon:TrendingUp, num:'04', title:'Made for Readers',        desc:'Books are prepared for the readers and communities their authors hope to reach.' },
               ].map((v,i) => (
                 <div key={i} className="val-card relative group overflow-hidden"
                   style={{
@@ -636,13 +636,10 @@ const CosmoPublicationSite = () => {
               <div className="lg:col-span-3 space-y-4">
                 <div className="h1 font-black leading-none mb-1 select-none" style={{ fontSize:'4rem', color:`${accent}25`, lineHeight:0.8 }}>"</div>
                 <p style={{ color:'var(--muted)', fontSize:'1.05rem', lineHeight:'1.88' }}>
-                  Cosmo India Prakashan was born from a belief older than the institution itself — that the strength of a civilization lives in its ideas, and ideas survive through the written word.
+                  Established in 1982 by Shri Rajkumar Ratnapriya, Cosmo India Prakashan began with periodicals on astrology and Indian thought. Its present chapter continues that publishing purpose with books shaped by authors and made for readers.
                 </p>
                 <p style={{ color:'var(--muted)', fontSize:'1.05rem', lineHeight:'1.88' }}>
-                  In the decades when India was rediscovering its own intellectual voice, a small but determined effort began to preserve and publish works rooted in Bharatiya thought. Even during the Emergency, when many voices fell silent, our founder continued writing — because for him, writing was not merely expression. It was duty.
-                </p>
-                <p style={{ color:'var(--muted)', fontSize:'1.05rem', lineHeight:'1.88' }}>
-                  Today, Cosmo India Prakashan stands for writers who believe the written word still has the power to awaken minds and preserve the memory of a civilisation.
+                  Discover the people who steward the house today, and the milestones that have carried it across four decades.
                 </p>
               </div>
               <div className="lg:col-span-2 flex justify-center">
@@ -657,84 +654,20 @@ const CosmoPublicationSite = () => {
               </div>
             </div>
 
-            <div className="ink-bar mb-10"/>
-
-            <div className="mb-8">
-              <p className="yatra mb-1" style={{ fontSize:'0.85rem', letterSpacing:'0.12em', color:accent }}>संस्थापक</p>
-              <h2 className="h1 font-bold" style={{ color:'var(--ink)', fontSize:'2rem' }}>Meet Our Founders</h2>
-            </div>
-
-            {/* ── Dhawal Shukla ── */}
-            <div className="grid md:grid-cols-2 fw group relative overflow-hidden mb-0"
-              style={{
-                border:`1px solid ${darkMode?'rgba(192,57,43,0.2)':'rgba(192,57,43,0.14)'}`,
-                background: darkMode ? 'linear-gradient(120deg,#1c1410 0%,#141210 100%)' : 'linear-gradient(120deg,#ffffff 0%,#fff8f2 100%)',
-              }}>
-              <div className="absolute inset-0 pointer-events-none" style={{
-                background: darkMode
-                  ? `radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.07) 0%, transparent 70%)`
-                  : `radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.05) 0%, transparent 70%)`
-              }}/>
-              <div className="absolute bottom-0 right-0 pointer-events-none select-none yatra"
-                style={{ fontSize:'8rem', lineHeight:1, color:'transparent',
-                  WebkitTextStroke:`1px ${darkMode?'rgba(192,57,43,0.07)':'rgba(192,57,43,0.06)'}`,
-                  transform:'translate(10%,15%)' }}>ध</div>
-              <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background:`linear-gradient(90deg,${accent},${saffron},transparent)` }}/>
-              <div className="p-8 lg:p-12 flex flex-col justify-center order-2 md:order-1 relative z-10">
-                <p className="yatra mb-2" style={{ color:accent, fontSize:'0.85rem', letterSpacing:'0.1em' }}>Co-Founder &amp; CEO</p>
-                <h3 className="h1 font-bold mb-4" style={{ color:'var(--ink)', fontSize:'1.75rem', lineHeight:'1.15' }}>Dhawal Shukla</h3>
-                <p style={{ color:'var(--muted)', fontSize:'0.98rem', lineHeight:'1.85', marginBottom:'1rem' }}>
-                  Born in the restless city of Kanpur, Dhawal Shukla stands at the crossroads of technology and literature. An electronics engineer by discipline but a writer by instinct, he has made his voice heard through essays and poetry published in Amar Ujala, while his book Sacred Dwelling has found readers on Amazon Kindle. A debater, public speaker, and poet, Dhawal brings both intellect and fire to the stage and the page alike. Today, as Co-Founder and CEO, he is steering Cosmo India Prakashan into a bold new chapter—blending the legacy of fearless writing with the possibilities of the digital age.
-                </p>
-                <div className="flex items-center gap-2.5" style={{ color:'var(--muted)', fontSize:'0.85rem' }}>
-                  <Award style={{ width:'0.9rem', height:'0.9rem', color:accent, flexShrink:0 }}/>
-                  <span>Innovator &amp; Face of the Brand</span>
-                </div>
-              </div>
-              <div className="fw relative overflow-hidden order-1 md:order-2" style={{ minHeight:'340px' }}>
-                <img src="dhawal.jpg" alt="Dhawal Shukla" className="fi w-full h-full object-cover object-top" style={{ position:'absolute', inset:0 }}/>
-                <div className="absolute inset-0" style={{ background:`linear-gradient(to left, transparent 55%, ${darkMode?'#1c1410':'#ffffff'}40)` }}/>
-              </div>
-            </div>
-
-            <div style={{ height:'2px', background:`linear-gradient(90deg,${accent}70,${saffron}50,transparent)` }}/>
-
-            {/* ── Rajkumar Ratnapriya ── */}
-            <div className="grid md:grid-cols-2 fw group relative overflow-hidden"
-              style={{
-                border:`1px solid ${darkMode?'rgba(192,57,43,0.2)':'rgba(192,57,43,0.14)'}`,
-                borderTop:'none',
-                background: darkMode ? 'linear-gradient(120deg,#141210 0%,#1c1410 100%)' : 'linear-gradient(120deg,#fdf6ee 0%,#fff8f2 100%)',
-              }}>
-              <div className="absolute inset-0 pointer-events-none" style={{
-                background: darkMode
-                  ? `radial-gradient(ellipse 60% 80% at 80% 50%, rgba(192,57,43,0.07) 0%, transparent 70%)`
-                  : `radial-gradient(ellipse 60% 80% at 80% 50%, rgba(212,69,12,0.05) 0%, transparent 70%)`
-              }}/>
-              <div className="absolute bottom-0 left-0 pointer-events-none select-none yatra"
-                style={{ fontSize:'8rem', lineHeight:1, color:'transparent',
-                  WebkitTextStroke:`1px ${darkMode?'rgba(192,57,43,0.07)':'rgba(192,57,43,0.06)'}`,
-                  transform:'translate(-10%,15%)' }}>र</div>
-              <div className="absolute bottom-0 left-0 right-0 h-0.5" style={{ background:`linear-gradient(90deg,transparent,${saffron},${accent}70)` }}/>
-              <div className="fw relative overflow-hidden" style={{ minHeight:'340px' }}>
-                <img src="nana.jpg" alt="Shri Rajkumar Ratnapriya" className="fi w-full h-full object-cover object-top" style={{ position:'absolute', inset:0 }}/>
-                <div className="absolute inset-0" style={{ background:`linear-gradient(to right, transparent 55%, ${darkMode?'#141210':'#fdf6ee'}40)` }}/>
-              </div>
-              <div className="p-8 lg:p-12 flex flex-col justify-center relative z-10">
-                <p className="yatra mb-2" style={{ color:accent, fontSize:'0.85rem', letterSpacing:'0.1em' }}>Founder &amp; Visionary</p>
-                <h3 className="h1 font-bold mb-4" style={{ color:'var(--ink)', fontSize:'1.75rem', lineHeight:'1.15' }}>Shri Rajkumar Ratnapriya</h3>
-                <p style={{ color:'var(--muted)', fontSize:'0.98rem', lineHeight:'1.85', marginBottom:'1rem' }}>
-                  Shri Rajkumar Ratnapriya devoted his life to astrology, writing, and community service. A trusted astrologer with more than five decades of experience, his work has appeared in publications such as Sarita and Dainik Jagran, along with numerous magazines. In the 1990s, readers widely followed his signature column "Swami Sansari" on the last page of the Cosmo India Prakashan magazine, where he reflected on life, destiny, and spiritual thought. Alongside his astrological writings, he also expressed his literary side through poetry under the pen name "Viyogi."
-
-                  During the years of the Emergency under Indira Gandhi, when freedom of expression across the country came under strain, he refused to silence his pen, continuing to write with conviction and courage.
-
-                  Beyond writing, he served society as the head of Lok Seva Sangh, dedicating himself to community work. His contributions to astrology are further reflected in his notable book Ratna Rahasya, which continues to guide readers and practitioners and remains available through Cosmo India Prakashan.
-                </p>
-                <div className="flex items-center gap-2.5" style={{ color:'var(--muted)', fontSize:'0.85rem' }}>
-                  <Award style={{ width:'0.9rem', height:'0.9rem', color:accent, flexShrink:0 }}/>
-                  <span>Visionary Astrologer — 50+ Years Experience</span>
-                </div>
-              </div>
+            <div className="ink-bar mb-8"/>
+            <div className="flex flex-wrap gap-4">
+              <button onClick={() => navigate('/about')}
+                className="pulse-btn flex items-center gap-2 px-6 py-3 font-semibold text-white transition-all duration-300 hover:gap-3"
+                style={{ background:`linear-gradient(135deg,${accent},${saffron})`, letterSpacing:'0.03em', fontSize:'0.9rem' }}>
+                <span className="h1">Meet the Leadership</span>
+                <ArrowRight style={{ width:'1rem', height:'1rem' }}/>
+              </button>
+              <button onClick={() => navigate('/legacy')}
+                className="flex items-center gap-2 px-6 py-3 font-semibold transition-all duration-300 hover:gap-3"
+                style={{ border:`1px solid ${ruleLine}`, color:'var(--ink)', background:'transparent', fontSize:'0.9rem' }}>
+                <span className="h1">Explore Our Story</span>
+                <ArrowRight style={{ width:'1rem', height:'1rem', color:accent }}/>
+              </button>
             </div>
           </div>
         </section>
@@ -757,7 +690,7 @@ const CosmoPublicationSite = () => {
               Become a<br /><em style={{ color:accent }}>CIP Member</em>
             </h2>
             <p className="mb-10 leading-relaxed mx-auto" style={{ color:'rgba(240,232,220,0.72)', fontSize:'1.05rem', maxWidth:'36rem' }}>
-              Get exclusive updates on new releases, author interviews, and special offers — join the community of India's most passionate readers.
+              Create an account for access to member-only content from Cosmo India Prakashan.
             </p>
             <button onClick={() => navigate("/login")}
               className="pulse-btn inline-flex items-center gap-3 px-10 py-4 font-semibold text-white transition-all duration-300 hover:gap-5"

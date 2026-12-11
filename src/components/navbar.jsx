@@ -1,5 +1,5 @@
-import { useState, useEffect, useContext } from 'react';
-import { Menu, X, ShoppingBag, User as UserIcon, LogOut, Package } from 'lucide-react';
+import { useState, useEffect, useContext, useRef } from 'react';
+import { Menu, X, ShoppingBag, User as UserIcon, LogOut, Package, ChevronDown } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { DarkModeContext } from '../context/DarkModeContext';
 import { useCart } from "../context/CartContext";
@@ -10,6 +10,8 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection]   = useState('');
   const [showUserMenu, setShowUserMenu]     = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const navRef = useRef(null);
   const { darkMode, setDarkMode } = useContext(DarkModeContext);
   const { user, logout }          = useContext(AuthContext);
   const navigate  = useNavigate();
@@ -87,17 +89,71 @@ const Navbar = () => {
     return darkMode ? 'rgba(240,232,220,0.85)' : 'rgba(26,18,9,0.8)';
   };
 
-  const navLinks = [
-    { label: 'Home',          action: () => scrollToSection('home'),          id: 'home' },
-    { label: 'Books',         action: () => scrollToSection('books'),         id: 'books' },
-    { label: 'About',         action: () => scrollToSection('about'),         id: 'about' },
-    { label: 'Contact',       action: () => handleNavigation('/contact-us'),  path: '/contact-us' },
-    { label: 'Blog',          action: () => handleNavigation('/blog'),        path: '/blog' },
-    { label: 'Marketplace',   action: () => handleNavigation('/marketplace'), path: '/marketplace' },
-    { label: 'New Releases',  action: () => handleNavigation('/releases'),    path: '/releases' },
-    { label: 'Legacy',        action: () => handleNavigation('/legacy'),      path: '/legacy' },
-    { label: 'CIP Exclusive', action: () => handleNavigation('/exclusive'),   path: '/exclusive', italic: true },
+  const navMenus = [
+    {
+      label: 'The House',
+      links: [
+        { label: 'Our Story', path: '/legacy' },
+        { label: 'Leadership', path: '/about' },
+        { label: 'Authors', path: '/authors' },
+        { label: 'Careers', path: '/careers' },
+      ],
+    },
+    {
+      label: 'Books',
+      links: [
+        { label: 'Browse the Catalogue', path: '/marketplace' },
+        { label: 'New Releases', path: '/releases' },
+        { label: 'CIP Exclusive', path: '/exclusive' },
+      ],
+    },
+    {
+      label: 'For Authors',
+      links: [
+        { label: 'Publishing Partnership', path: '/publish' },
+        { label: 'Discuss Your Book', path: '/discuss' },
+      ],
+    },
+    {
+      label: 'Journal',
+      links: [
+        { label: 'Manthan Journal', path: '/blog' },
+        { label: 'Write for Manthan', path: '/write-for-us' },
+      ],
+    },
+    {
+      label: 'Contact',
+      links: [
+        { label: 'Contact Us', path: '/contact-us' },
+        { label: 'Business Contact', path: '/contact' },
+        { label: 'Privacy Policy', path: '/privacy-policy' },
+        { label: 'Terms & Conditions', path: '/terms' },
+        { label: 'Shipping Policy', path: '/shipping-policy' },
+        { label: 'Cancellation & Refunds', path: '/refund-policy' },
+      ],
+    },
   ];
+
+  useEffect(() => {
+    setOpenMenu(null);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpenMenu(null);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, []);
+
+  useEffect(() => {
+    if (openMenu === null) return undefined;
+    const closeOnOutsideClick = (event) => {
+      if (!navRef.current?.contains(event.target)) setOpenMenu(null);
+    };
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick);
+  }, [openMenu]);
 
   const navBg = scrolled
     ? darkMode ? 'rgba(20,18,16,0.97)' : 'rgba(253,246,238,0.97)'
@@ -142,6 +198,36 @@ const Navbar = () => {
         .nb-link:hover::after,
         .nb-link.active::after { width: 100%; }
         .nb-link:hover { color: ${accent} !important; }
+
+        .nb-menu { position: relative; }
+        .nb-menu-trigger {
+          display: inline-flex; align-items: center; gap: 5px;
+          font-size: 0.9rem; font-weight: 500; letter-spacing: 0.01em;
+          background: none; border: none; cursor: pointer;
+          padding: 8px 0; white-space: nowrap; color: ${ink};
+          transition: color 0.22s;
+        }
+        .nb-menu-trigger:hover, .nb-menu-trigger[aria-expanded="true"] { color: ${accent}; }
+        .nb-menu-trigger:focus-visible, .nb-dropdown-link:focus-visible {
+          outline: 2px solid ${saffron}; outline-offset: 3px;
+        }
+        .nb-dropdown-panel {
+          position: absolute; top: calc(100% + 15px); left: -16px;
+          min-width: 220px; padding: 8px 0; z-index: 60;
+          background: ${darkMode ? '#1c1916' : '#ffffff'};
+          border: 1px solid ${darkMode ? 'rgba(192,57,43,0.22)' : 'rgba(192,57,43,0.15)'};
+          box-shadow: 0 12px 32px ${darkMode ? 'rgba(0,0,0,0.5)' : 'rgba(26,18,9,0.14)'};
+        }
+        .nb-dropdown-link {
+          display: block; width: 100%; padding: 10px 16px;
+          border: 0; background: transparent; text-align: left;
+          color: ${darkMode ? 'rgba(240,232,220,0.82)' : 'rgba(26,18,9,0.78)'};
+          font: 400 0.88rem 'DM Sans', sans-serif; cursor: pointer;
+          transition: color 0.18s, background 0.18s;
+        }
+        .nb-dropdown-link:hover {
+          color: ${accent}; background: ${darkMode ? 'rgba(192,57,43,0.1)' : 'rgba(192,57,43,0.06)'};
+        }
 
         /* ── icon buttons ── */
         .nb-icon-btn {
@@ -206,6 +292,10 @@ const Navbar = () => {
         .nb-mobile-menu {
           background: ${darkMode ? '#141210' : '#fdf6ee'};
           border-top: 1px solid ${darkMode ? 'rgba(192,57,43,0.22)' : 'rgba(192,57,43,0.15)'};
+          max-height: calc(100vh - 88px);
+          max-height: calc(100dvh - 88px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
         }
         .nb-mobile-link {
           display: block; width: 100%; text-align: left;
@@ -219,6 +309,20 @@ const Navbar = () => {
         .nb-mobile-link:hover { color: ${accent}; }
         .nb-mobile-link.active { color: ${accent}; font-weight: 600; }
         .nb-mobile-link:last-child { border-bottom: none; }
+        .nb-mobile-group { border-bottom: 1px solid ${darkMode ? 'rgba(192,57,43,0.1)' : 'rgba(192,57,43,0.08)'}; }
+        .nb-mobile-group-trigger {
+          display: flex; width: 100%; align-items: center; justify-content: space-between;
+          padding: 12px 0; border: 0; background: transparent; cursor: pointer;
+          color: ${darkMode ? 'rgba(240,232,220,0.9)' : 'rgba(26,18,9,0.82)'};
+          font: 600 0.95rem 'DM Sans', sans-serif; text-align: left;
+        }
+        .nb-mobile-sub-link {
+          display: block; width: 100%; padding: 9px 12px 9px 16px;
+          border: 0; background: transparent; cursor: pointer; text-align: left;
+          color: ${darkMode ? 'rgba(240,232,220,0.68)' : 'rgba(26,18,9,0.64)'};
+          font: 400 0.9rem 'DM Sans', sans-serif;
+        }
+        .nb-mobile-sub-link:hover { color: ${accent}; }
 
         /* ── login pill button ── */
         .nb-login-pill {
@@ -241,7 +345,7 @@ const Navbar = () => {
         }
       `}</style>
 
-      <nav className="nb-root fixed w-full z-50 transition-all duration-400"
+      <nav ref={navRef} className="nb-root fixed w-full z-50 transition-all duration-400"
         style={{
           background: navBg,
           borderBottom: `1px solid ${navBorder}`,
@@ -268,7 +372,7 @@ const Navbar = () => {
               }}>
                 <img
                   src="/cosmo-logo.png"
-                  alt="CIP Logo"
+                  alt="Cosmo India Prakashan"
                   style={{ height: '72px', width: 'auto', display: 'block' }}
                 />
               </div>
@@ -292,19 +396,32 @@ const Navbar = () => {
             {/* ── Desktop nav links ── */}
             <div
               className="hidden lg:flex items-center flex-1 justify-center"
-              style={{ gap: '1.4rem', minWidth: 0, overflow: 'hidden' }}>
-              {navLinks.map((item) => {
-                const active = item.path ? isActive(null, item.path) : isActive(item.id);
-                return (
+              style={{ gap: 'clamp(0.7rem, 1.35vw, 1.4rem)', minWidth: 0 }}>
+              {navMenus.map((menu, index) => (
+                <div className="nb-menu" key={menu.label}>
                   <button
-                    key={item.label}
-                    onClick={item.action}
-                    className={`nb-link${active ? ' active' : ''}${item.italic ? ' italic' : ''}`}
-                    style={{ color: linkColor(active) }}>
-                    {item.label}
+                    type="button"
+                    className="nb-menu-trigger"
+                    onClick={() => setOpenMenu(openMenu === index ? null : index)}
+                    aria-expanded={openMenu === index}>
+                    {menu.label}
+                    <ChevronDown style={{ width: '0.85rem', height: '0.85rem', transition: 'transform 0.2s', transform: openMenu === index ? 'rotate(180deg)' : 'none' }} />
                   </button>
-                );
-              })}
+                  {openMenu === index && (
+                    <div className="nb-dropdown-panel" id={`nb-dropdown-${index}`}>
+                      {menu.links.map((item) => (
+                        <button
+                          type="button"
+                          className="nb-dropdown-link"
+                          key={item.path}
+                          onClick={() => { setOpenMenu(null); handleNavigation(item.path); }}>
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
 
             {/* ── Right controls ── */}
@@ -391,9 +508,10 @@ const Navbar = () => {
               {/* Mobile hamburger */}
               <button
                 className="nb-icon-btn nb-hamburger lg:hidden"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setOpenMenu(null); }}
                 style={{ color: linkColor(false) }}
-                aria-label="Toggle menu">
+                aria-label="Toggle menu"
+                aria-expanded={mobileMenuOpen}>
                 {mobileMenuOpen
                   ? <X style={{ width: '1.2rem', height: '1.2rem' }} />
                   : <Menu style={{ width: '1.2rem', height: '1.2rem' }} />}
@@ -406,17 +524,31 @@ const Navbar = () => {
         {mobileMenuOpen && (
           <div className="nb-mobile-menu lg:hidden">
             <div style={{ padding: '8px 24px 20px' }}>
-              {navLinks.map((item) => {
-                const active = item.path ? isActive(null, item.path) : isActive(item.id);
-                return (
+              {navMenus.map((menu, index) => (
+                <div className="nb-mobile-group" key={menu.label}>
                   <button
-                    key={item.label}
-                    onClick={item.action}
-                    className={`nb-mobile-link${active ? ' active' : ''}${item.italic ? ' italic' : ''}`}>
-                    {item.label}
+                    type="button"
+                    className="nb-mobile-group-trigger"
+                    onClick={() => setOpenMenu(openMenu === index ? null : index)}
+                    aria-expanded={openMenu === index}>
+                    {menu.label}
+                    <ChevronDown style={{ width: '1rem', height: '1rem', transition: 'transform 0.2s', transform: openMenu === index ? 'rotate(180deg)' : 'none' }} />
                   </button>
-                );
-              })}
+                  {openMenu === index && (
+                    <div id={`nb-mobile-dropdown-${index}`}>
+                      {menu.links.map((item) => (
+                        <button
+                          type="button"
+                          className="nb-mobile-sub-link"
+                          key={item.path}
+                          onClick={() => handleNavigation(item.path)}>
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
 
               {/* User — mobile */}
               {user ? (

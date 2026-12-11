@@ -328,7 +328,7 @@ const Marketplace = () => {
                     fontSize:'0.75rem', paddingRight:'2.5rem', whiteSpace:'nowrap',
                     flexShrink:0, color:'#fff', fontFamily:"'Yatra One', serif", letterSpacing:'0.1em',
                   }}>
-                    ✦ &nbsp; कलम की आग &nbsp; ✦ &nbsp; Fearless Stories of Bharat &nbsp; ✦ &nbsp; Cosmo India Prakashan &nbsp; ✦ &nbsp; भारतीय विचार &nbsp; ✦ &nbsp; Since 1980s
+                    ✦ &nbsp; कलम की आग &nbsp; ✦ &nbsp; Fearless Stories of Bharat &nbsp; ✦ &nbsp; Cosmo India Prakashan &nbsp; ✦ &nbsp; भारतीय विचार &nbsp; ✦ &nbsp; Since 1982
                   </span>
                 ))}
               </div>

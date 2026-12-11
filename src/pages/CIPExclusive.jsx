@@ -30,8 +30,8 @@ const CIPExclusive = () => {
   const exclusiveItems = [
     {
       id: 1, type: 'E-Books', icon: BookOpen,
-      title: 'Premium E-Book Collection',
-      description: 'Access our exclusive collection of digital books',
+      title: 'Digital Books',
+      description: 'Member access to selected digital books and publications',
       num: '01',
       items: [
         { name: 'Ratna Rahasya V1',   size: 'Coming soon', link: '#' },
@@ -41,8 +41,8 @@ const CIPExclusive = () => {
     },
     {
       id: 2, type: 'Magazines', icon: Newspaper,
-      title: 'Digital Magazine Archive',
-      description: 'Latest issues of our educational magazines',
+      title: 'Magazine Archive',
+      description: 'Digital issues and archive selections from our magazines',
       num: '02',
       items: [
         { name: 'CIP Jan Edition',       size: 'Coming soon', link: '#' },
@@ -53,7 +53,7 @@ const CIPExclusive = () => {
     {
       id: 3, type: 'Software', icon: Code,
       title: 'Vartalang Software',
-      description: 'Our exclusive language learning platform',
+      description: 'Language-learning platform Vartalang',
       num: '03',
       link: 'https://vartalang.in',
       isExternal: true,
@@ -156,7 +156,7 @@ const CIPExclusive = () => {
               CIP <em style={{ color: accent }}>Exclusive</em>
             </h1>
             <p className="fu d2" style={{ color: muted, fontSize: '0.95rem', marginTop: '0.5rem' }}>
-              Premium digital content for our valued members
+              Digital publications and member resources from Cosmo India Prakashan
             </p>
 
             {!user && (

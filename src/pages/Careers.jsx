@@ -18,7 +18,7 @@ const MOCK_JOBS = [
     department: 'Editorial',
     summary: 'Shape manuscripts into meaningful books rooted in Bharatiya thought and tradition.',
     description:
-      'We are looking for a meticulous and passionate Content Editor who shares our love for Indian literature, astrology, and philosophy. You will work closely with authors to refine manuscripts, ensure editorial consistency, and uphold the distinctive voice of Cosmo India Prakashan.',
+      'Edit manuscripts in Indian literature, astrology, and philosophy with close attention to argument, language, and house style. Work directly with authors on revisions and coordinate final copy with design and production.',
     responsibilities: [
       'Review and edit manuscripts for grammar, clarity, and stylistic consistency',
       'Collaborate with authors to strengthen their narrative voice',
@@ -35,7 +35,7 @@ const MOCK_JOBS = [
     department: 'Marketing',
     summary: 'Amplify our voice across digital platforms and connect our books with readers who need them.',
     description:
-      'We need a creative and data-driven Digital Marketing Executive to grow our online presence. You will manage social media, plan campaigns, and ensure our publications reach readers across India and beyond.',
+      'Plan and maintain the digital presentation of Cosmo India Prakashan titles. The role covers social publishing, campaign copy, website updates, and reporting on reader engagement.',
     responsibilities: [
       'Plan and execute social media campaigns (Instagram, Facebook, YouTube)',
       'Write engaging content in Hindi and English for digital platforms',
@@ -50,9 +50,9 @@ const MOCK_JOBS = [
     type: 'Remote',
     location: 'Remote',
     department: 'Publishing',
-    summary: 'Be the bridge between our publishing house and the writers whose words we bring to the world.',
+    summary: 'Coordinate manuscript correspondence and keep authors informed at each stage of editorial review.',
     description:
-      'This role is ideal for someone who loves literature and people in equal measure. You will be the first point of contact for incoming manuscripts and support authors from proposal to print.',
+      'Serve as the first point of contact for author enquiries and submissions. Track review timelines, share editorial updates, and coordinate approved projects through publication.',
     responsibilities: [
       'Respond to author inquiries and manuscript submissions',
       'Coordinate review timelines and communicate editorial feedback',
@@ -238,7 +238,7 @@ const CareersPage = () => {
               {[
                 {label:'Mission-Driven Work',   desc:"Every publication carries a purpose — to preserve India's intellectual heritage."},
                 {label:'Creative Freedom',       desc:"Your voice matters. We believe in writers, editors, and creators who think independently."},
-                {label:'Legacy & Growth',        desc:"Be part of a 40+ year legacy while building skills for the future of Indian publishing."},
+                {label:'A Living House',         desc:"Contribute to an independent publishing house founded in 1982 and its work with authors today."},
               ].map((v,i)=>(
                 <div key={i} className="p-6"
                   style={{border:`1px solid ${darkMode?'rgba(192,57,43,0.22)':'rgba(192,57,43,0.14)'}`,
@@ -281,7 +281,7 @@ const CareersPage = () => {
               <div className="text-center py-20">
                 <p className="yatra mb-3" style={{color:accent,fontSize:'1.3rem',letterSpacing:'0.08em'}}>अभी कोई रिक्ति नहीं</p>
                 <p style={{color:'var(--muted)',fontSize:'1rem',maxWidth:'26rem',margin:'0 auto 1.5rem'}}>
-                  No openings right now — but we're always looking for passionate people. Send us your profile below.
+                  There are no advertised vacancies at present. You may still send your details for consideration when a suitable editorial or publishing role opens.
                 </p>
                 <button onClick={()=>scrollTo('apply')}
                   className="pulse-btn inline-flex items-center gap-2 px-7 py-3 font-semibold text-white"

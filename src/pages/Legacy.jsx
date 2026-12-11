@@ -42,8 +42,8 @@ const Legacy = () => {
     { year: '1990s',  icon: Scroll,     highlight: true,  title: 'The Magazine Era',                description: 'Reached over 300 regular subscribers across India with monthly periodicals focusing on Indian cultural, spiritual and astrological wisdom. Publications travelled from Kashmir to Kanyakumari, creating a community of knowledge seekers.' },
     { year: '2000s',  icon: TrendingUp, highlight: false, title: 'Evolution & Expansion',           description: 'Evolved from periodicals to a broader platform for literature, reflection, and cultural dialogue — engaging with diverse subjects while maintaining roots in India\'s knowledge traditions.' },
     { year: '2010s',  icon: BookOpen,   highlight: false, title: 'Adhyayan & Silent Preservation',  description: 'Active operations were consciously paused. The founder withdrew from outward expansion and devoted himself to continuous study, astrological practice, advising, and preservation of intellectual lineage.' },
-    { year: '2020s',  icon: Award,      highlight: false, title: 'MSME Recognition',               description: 'Officially registered under Udyam as an MSME, marking four decades of commitment to meaningful publishing — now supporting new authors seeking substance over visibility.' },
-    { year: 'Today',  icon: Flame,      highlight: true,  title: 'Punar-Utthāna — A Living Legacy', description: 'Established in 1982 and revived for the present era, the publishing house now carries forward a lineage of study, books, and knowledge stewardship — guided by Dhawal, combining traditional wisdom with modern systems and ethical publishing practices.' },
+    { year: '2020s',  icon: Award,      highlight: false, title: 'MSME Recognition',               description: 'Registered under Udyam as an MSME, the publishing house renewed its work with authors and readers while retaining its independent identity.' },
+    { year: 'Today',  icon: Flame,      highlight: true,  title: 'Punar-Utthāna — A Living Legacy', description: 'Founded in 1982 and revived for a new era, Cosmo India Prakashan continues under Dhawal’s leadership, bringing its catalogue and publishing practice to contemporary readers.' },
   ];
 
   const focusAreas = [
@@ -501,7 +501,7 @@ const Legacy = () => {
             </h2>
             <p className="mb-10 leading-relaxed mx-auto"
               style={{ color:'rgba(240,232,220,0.72)', fontSize:'1.05rem', maxWidth:'36rem' }}>
-              Guided by editors and authors with over 40 years of experience — always emphasising depth, clarity, and sincerity over trend-driven content.
+              More than four decades of publishing history, with an enduring attention to depth, clarity, and reader value.
             </p>
             <div className="inline-block px-8 py-4"
               style={{ background:`${accent}22`, border:`1px solid ${accent}66` }}>

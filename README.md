@@ -10,7 +10,7 @@
 
 ## About
 
-**Cosmo India Prakashan** was founded in 1982 and distributed books and magazines all across India. After going dormant, the platform has been revived as a modern digital publishing and e-commerce system.
+**Cosmo India Prakashan** was established in 1982 by Shri Rajkumar Ratnapriya, publishing periodicals on astrology and Indian thought. Today the independent publishing house is led by Co-Founder and Chief Executive Officer Dhawal Shukla, carrying its catalogue and publishing work into a contemporary digital storefront.
 
 **Founded by:** Shri Rajkumar Ratnapriya 
 **Revived & built by:** Dhawal Shukla  
@@ -32,6 +32,25 @@ Cosmo India combines a customer storefront with serverless commerce APIs:
 The public storefront is intentionally separated from the internal operations
 console. Inventory, employee administration, audit logs, and fulfillment are
 handled by the companion `cip-admin` and `cip-backend` services.
+
+## Public website
+
+The homepage introduces the catalogue and publishing house; the fuller history
+and leadership biographies live on their own pages:
+
+- `/legacy` — the publishing house’s history and milestones
+- `/about` — founder and current leadership
+- `/authors` — writers represented in the catalogue
+
+The header groups public destinations into five menus: **The House**, **Books**,
+**For Authors**, **Journal**, and **Contact**. Menus are available as dropdowns
+on desktop and expandable, scrollable groups on mobile. Account, cart, checkout,
+order, and policy routes remain available through their existing flows.
+
+Publishing information describes the existing author–publisher model: after
+manuscript review, selected titles may qualify for no-fee publishing or proceed
+under the Starter or Professional package. Applicable scope, fees, and terms
+are agreed before production.
 
 ---
 

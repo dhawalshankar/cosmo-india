@@ -106,7 +106,7 @@ const Footer = () => {
         flexShrink: 0,
       }}
     >
-      ✦ &nbsp; कलम की आग &nbsp; ✦ &nbsp; Fearless Stories of Bharat &nbsp; ✦ &nbsp; Cosmo India Prakashan &nbsp; ✦ &nbsp; Since 1980s
+      ✦ &nbsp; कलम की आग &nbsp; ✦ &nbsp; Fearless Stories of Bharat &nbsp; ✦ &nbsp; Cosmo India Prakashan &nbsp; ✦ &nbsp; Since 1982
     </span>
   ));
 
@@ -332,7 +332,7 @@ const Footer = () => {
               © 2026 Cosmo India Prakashan. All rights reserved.
             </p>
             <p style={{ fontFamily: 'Yatra One, serif', color: taglineTxt, fontSize: '0.72rem', letterSpacing: '0.1em' }}>
-              कलम की आग — Since 1980s
+              कलम की आग — Since 1982
             </p>
           </div>
 
