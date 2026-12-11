@@ -16,7 +16,7 @@ const About = () => {
     {
       name: 'Shri Rajkumar Ratnapriya',
       title: 'Founder',
-      image: '/nana.jpg',
+      image: '/nana.jpeg',
       icon: BookOpen,
       bio: 'A lifelong student and writer of astrology, literature, and Indian thought, Shri Rajkumar Ratnapriya established Cosmo India Prakashan in 1982. His writing appeared in publications including Sarita and Dainik Jagran. In the 1990s, readers followed his “Swami Sansari” column in the Cosmo India Prakashan magazine; he also wrote poetry under the name Viyogi. Alongside his literary and astrological work, he served as head of Lok Seva Sangh.',
       distinction: 'Writer, astrologer, and steward of the founding vision',
