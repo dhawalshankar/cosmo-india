@@ -218,6 +218,13 @@ const Footer = () => {
           border-color: transparent;
           transform: translateY(-3px);
         }
+        .ft-socials {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+          width: min(100%, 230px);
+        }
 
         /* ── Seamless marquee ──
            The track contains 2 identical halves.
@@ -288,7 +295,7 @@ const Footer = () => {
                 <span style={{ color: hindiQuote }}>ये कलम है आग से आगे।"</span>
               </p>
 
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <div className="ft-socials">
                 {socials.map(({ name, link, icon, iconUrl }) => (
                   <a key={name} href={link} target="_blank" rel="noopener noreferrer"
                     className="ft-social" aria-label={name}>
