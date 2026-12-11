@@ -166,12 +166,12 @@ const BlogPage = () => {
           {/* Center headline */}
           <div className="relative z-10 flex flex-col items-center justify-center text-center px-6"
             style={{ minHeight: '62vh', paddingTop: '4rem', paddingBottom: '4rem' }}>
-            <p className="fu yatra mb-4" style={{ color: `${accent}dd`, fontSize: '0.95rem', letterSpacing: '0.1em' }}>
+            <p className="fu yatra mb-4" style={{ color: `${heroMuted}dd`, fontSize: '0.95rem', letterSpacing: '0.1em' }}>
               मंथन की कलम
             </p>
             <h1 className="fu d1 h1f font-black"
               style={{ fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', lineHeight: 1.05, color: heroInk }}>
-              <em style={{ color: accent, fontStyle: 'italic' }}>Manthan</em>
+              <em style={{ color: heroMuted, fontStyle: 'italic' }}>Manthan</em>
             </h1>
             <p className="fu d2 caveat mt-5" style={{ color: heroMuted, fontSize: '1.4rem', textShadow: darkMode ? 'none' : '0 1px 4px rgba(42,18,8,0.4)' }}>
               A journal of ideas, memory, and Indian letters.
