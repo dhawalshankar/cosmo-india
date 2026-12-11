@@ -26,26 +26,31 @@ export default async function handler(req, res) {
     }
 
     /* ================= SAVE ORDER TO DB ================= */
+    await connectDB();
+
+    const orderRecord = {
+      orderId:   razorpay_order_id,
+      paymentId: razorpay_payment_id,
+      products:  Array.isArray(products) ? products : [],
+      product:   notes?.product,
+      amount:    notes?.amount,
+      name:      notes?.name,
+      email:     notes?.email,
+      phone:     notes?.phone,
+      address:   notes?.address,
+      status:    "paid",
+      date:      new Date(),
+    };
+
+    await User.db.collection("orders").updateOne(
+      { orderId: razorpay_order_id },
+      { $setOnInsert: orderRecord },
+      { upsert: true }
+    );
+
     if (notes?.orderType === "logged-in" && notes?.email) {
-      await connectDB();
-
-      
-      const orderRecord = {
-        orderId:   razorpay_order_id,
-        paymentId: razorpay_payment_id,
-        products:  Array.isArray(products) ? products : [],
-        product:   notes.product,
-        amount:    notes.amount,
-        name:      notes.name,
-        email:     notes.email,
-        phone:     notes.phone,
-        address:   notes.address,
-        status:    "paid",
-        date:      new Date(),
-      };
-
-      await User.findOneAndUpdate(
-        { email: notes.email },
+      await User.updateOne(
+        { email: notes.email, "orders.orderId": { $ne: razorpay_order_id } },
         { $push: { orders: orderRecord } }
       );
     }
