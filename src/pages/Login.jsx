@@ -118,11 +118,26 @@ const Login = () => {
           data = await response.json();
         } else {
           const text = await response.text();
+          if (!response.ok) {
+            setErrors({
+              submit: response.status >= 500
+                ? 'Service is temporarily unavailable. Please try again later.'
+                : `Server returned an invalid response (${response.status}).`,
+            });
+            setLoading(false);
+            return;
+          }
           throw new Error(`Server returned non-JSON response: ${text.substring(0, 100)}`);
         }
         setDebugInfo({ status: 'received', data, responseStatus: response.status });
         if (!response.ok) {
-          setErrors({ submit: data.error || `Server error: ${response.status}` });
+          setErrors({
+            submit: data.error || data.message || (
+              response.status >= 500
+                ? 'Service is temporarily unavailable. Please try again later.'
+                : `Request failed (${response.status}). Please check your details and try again.`
+            ),
+          });
           setLoading(false);
           return;
         }
@@ -145,10 +160,9 @@ const Login = () => {
       }
     } catch (err) {
       setDebugInfo({ status: 'error', error: err.message });
-      let msg = 'Network error. ';
-      if (err.message.includes('Failed to fetch'))  msg += 'Cannot connect to server.';
-      else if (err.message.includes('non-JSON'))     msg += 'Server returned invalid response.';
-      else msg += err.message;
+      const msg = err.message.includes('Failed to fetch')
+        ? 'Unable to reach the server. Please check your connection and try again.'
+        : 'Unable to complete sign in. Please try again later.';
       setErrors({ submit: msg });
       setLoading(false);
     }

@@ -40,7 +40,10 @@ export default async function handler(req, res) {
     await connectDB();
   } catch (e) {
     console.error('❌ DB Connection Error:', e.message);
-    return res.status(500).json({ success: false, message: 'Database connection failed', error: e.message });
+    return res.status(503).json({
+      success: false,
+      message: 'Service is temporarily unavailable. Please try again later.',
+    });
   }
 
   const { method } = req;
@@ -183,7 +186,7 @@ if (record.otp !== otp.toString().trim()) {
 
       const user = await User.findOne({ email: email.toLowerCase() });
       if (!user) {
-        return res.status(401).json({ success: false, message: 'Invalid email or password' });
+        return res.status(404).json({ success: false, error: 'No account exists with this email. Please register.' });
       }
 
       const isValidPassword = await comparePassword(password, user.password);
@@ -281,8 +284,7 @@ if (record.otp !== otp.toString().trim()) {
 
     return res.status(500).json({
       success: false,
-      message: 'Internal server error',
-      error: process.env.NODE_ENV === 'development' ? err.message : undefined
+      message: 'Service is temporarily unavailable. Please try again later.',
     });
   }
 }

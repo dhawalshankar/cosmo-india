@@ -36,7 +36,7 @@ const CIPExclusive = () => {
       items: [
         { name: 'Ratna Rahasya V1',   size: 'Coming soon', link: '#' },
         { name: 'Hindu Dainik Charya', size: 'Coming soon', link: '#' },
-        { name: 'Calendar 2026',       size: '31 MB',       link: 'https://drive.google.com/uc?export=download&id=1808RgqjgaALuzaM7v1tHbZVbmxj9jTRb' },
+        { name: 'Calendar 2027',       size: '6 MB',       link: 'https://drive.google.com/uc?export=download&id=1808RgqjgaALuzaM7v1tHbZVbmxj9jTRb' },
       ],
     },
     {
