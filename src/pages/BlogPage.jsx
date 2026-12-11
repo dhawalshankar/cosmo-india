@@ -26,7 +26,7 @@ const BlogPage = () => {
     ? 'radial-gradient(ellipse 120% 90% at 50% 28%, #2a1008 0%, #1a0d06 48%, #100804 100%)'
     : 'radial-gradient(ellipse 120% 90% at 50% 28%, #f2a65a 0%, #dd7a3a 48%, #b8502a 100%)';
   const heroInk = darkMode ? '#f2e9dc' : '#2a1208';
-  const heroMuted = darkMode ? 'rgba(242,233,220,0.68)' : '#fff4e6';
+  const heroAccent = darkMode ? '#f08a70' : accent;
   const heroDotColor = darkMode ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
 
   // "tag" is matched (case-insensitively) against each post's Tags: list in
@@ -72,6 +72,16 @@ const BlogPage = () => {
 
         .bp .cta-link { transition: gap .3s ease; }
         .bp .cta-link:hover { gap: 0.7rem !important; }
+
+        .bp .hero-card {
+          width: fit-content;
+          max-width: min(100%, 42rem);
+          padding: clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 6vw, 4rem);
+          background: ${darkMode ? 'rgba(20,18,16,0.88)' : 'rgba(253,246,238,0.94)'};
+          border: 1px solid ${darkMode ? 'rgba(240,232,220,0.2)' : 'rgba(42,18,8,0.16)'};
+          box-shadow: ${darkMode ? '0 20px 60px rgba(0,0,0,0.45)' : '0 20px 50px rgba(42,18,8,0.24)'};
+          backdrop-filter: blur(8px);
+        }
 
         /* ── Scattered paper scraps ── */
         @keyframes bp-scrapIn {
@@ -166,16 +176,18 @@ const BlogPage = () => {
           {/* Center headline */}
           <div className="relative z-10 flex flex-col items-center justify-center text-center px-6"
             style={{ minHeight: '62vh', paddingTop: '4rem', paddingBottom: '4rem' }}>
-            <p className="fu yatra mb-4" style={{ color: `${heroMuted}dd`, fontSize: '0.95rem', letterSpacing: '0.1em' }}>
-              मंथन की कलम
-            </p>
-            <h1 className="fu d1 h1f font-black"
-              style={{ fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', lineHeight: 1.05, color: heroInk }}>
-              <em style={{ color: heroMuted, fontStyle: 'italic' }}>Manthan</em>
-            </h1>
-            <p className="fu d2 caveat mt-5" style={{ color: heroMuted, fontSize: '1.4rem', textShadow: darkMode ? 'none' : '0 1px 4px rgba(42,18,8,0.4)' }}>
-              A journal of ideas, memory, and Indian letters.
-            </p>
+            <div className="hero-card">
+              <p className="fu yatra mb-4" style={{ color: heroAccent, fontSize: '0.95rem', letterSpacing: '0.1em' }}>
+                मंथन की कलम
+              </p>
+              <h1 className="fu d1 h1f font-black"
+                style={{ fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', lineHeight: 1.05, color: heroInk }}>
+                <em style={{ color: heroAccent, fontStyle: 'italic' }}>Manthan</em>
+              </h1>
+              <p className="fu d2 caveat mt-5" style={{ color: ink, fontSize: '1.4rem' }}>
+                A journal of ideas, memory, and Indian letters.
+              </p>
+            </div>
 
             {/* Mobile scraps — a simple row beneath the question */}
             <div className="scrap-mobile flex flex-wrap justify-center gap-3 mt-8 max-w-sm">
