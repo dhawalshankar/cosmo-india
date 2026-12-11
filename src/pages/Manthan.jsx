@@ -16,16 +16,16 @@ const Manthan = () => {
   const ruleLine  = darkMode ? 'rgba(192,57,43,0.28)'   : 'rgba(160,40,20,0.18)';
   const mutedText = darkMode ? 'rgba(240,232,220,0.82)' : 'rgba(26,18,9,0.72)';
 
+  /* Hero is always the warm orange; the card is always a dark contrasting panel */
   const heroBg = darkMode
-    ? 'radial-gradient(ellipse 90% 70% at 48% 38%, #3a1208 0%, #1c0f0a 55%, #120c09 100%)'
+    ? 'linear-gradient(180deg, #cf6f33 0%, #dc8645 35%, #c9622b 70%, #a94a22 100%)'
     : 'linear-gradient(180deg, #e0813f 0%, #ee9d52 35%, #d9733a 70%, #c0592c 100%)';
 
-  /* Paper card (behind the title) + sticky-note colours */
-  const cardBg     = darkMode ? 'linear-gradient(145deg, #2a1610, #1d0e09)' : 'linear-gradient(145deg, #fdf6ee, #f3e6cf)';
-  const cardBorder = darkMode ? 'rgba(240,200,160,0.25)' : 'rgba(192,57,43,0.28)';
-  const cardTitle  = darkMode ? '#f0c8a0' : '#a82a1c';
-  const cardDeva   = darkMode ? '#e8a090' : '#c0392b';
-  const cardTag    = darkMode ? 'rgba(240,232,220,0.85)' : '#3a1a0c';
+  const cardBg     = 'linear-gradient(145deg, rgba(48,16,8,0.94), rgba(30,9,4,0.96))';
+  const cardBorder = 'rgba(253,232,200,0.35)';
+  const cardTitle  = '#fdf0dc';
+  const cardDeva   = '#f2b494';
+  const cardTag    = 'rgba(253,240,220,0.92)';
   const noteBg     = 'linear-gradient(145deg, #fdf6ee, #f1e4c8)';
 
   const notes = [
@@ -196,7 +196,8 @@ const Manthan = () => {
                 background: cardBg,
                 border: `1px solid ${cardBorder}`,
                 borderRadius: '4px',
-                boxShadow: '0 22px 55px rgba(60,15,5,0.4)',
+                boxShadow: '0 24px 60px rgba(30,6,2,0.55)',
+                backdropFilter: 'blur(6px)',
                 maxWidth: '640px',
               }}>
               <p className="yatra" style={{ color: cardDeva, fontSize:'1.05rem', letterSpacing:'0.1em' }}>मंथन की कलम</p>
